@@ -1,0 +1,4 @@
+*.obj
+*.exe
+*.json
+.vs
