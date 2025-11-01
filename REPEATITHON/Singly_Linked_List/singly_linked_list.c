@@ -549,25 +549,29 @@ int insert_after(struct node* p_list, int existing_data, int new_data){
     struct node* new_node = NULL;
     struct node* run = NULL;
 
-    // Step 1: Search for the appearance if existing data
-    run = p_list->next;
+    // Step 1: Search for the appearance of existing_node
+    run  = p_list->next;
     while(run != NULL){
-        if(run->data == existing_data){
+        if(run->data = existing_data){
             break;
         }
         run = run->next;
     }
-
-    // If the existing data is not found then then exit with erro
+    // If existing not found return with error as such
     if(run == NULL){
         return LIST_DATA_NOT_FOUND;
-    } 
+    }
 
-    // Step 2: Allocate and initialize the existing 
+    // Step 2: Allocate and initialize the new_node
     new_node = (struct node*)malloc(sizeof(struct node));
     if(new_node == NULL){
         puts("out of memory\n");
         exit(EXIT_FAILURE);
     }
-    new_node->data= existing_data;
+    new_node->data = new_data;
+
+
+    // Step 3: Insert the new_node at its apprpriate position
+    new_node->next = existing_node->next;
+    existing_node->next = new_node;
 }
