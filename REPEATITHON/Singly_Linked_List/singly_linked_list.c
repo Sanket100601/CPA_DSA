@@ -838,3 +838,394 @@ int insert_before(struct node* p_list, int existing_data, int new_data){
 
     return SUCCESS;
 }
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// 1
+
+int get_start(struct node* p_list, int* p_start_data) {
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+    *p_start_data = p_list->next->data;
+    
+    return SUCCESS;
+}
+
+// 2 
+int get_start(struct node* p_list, int p_start_data) {
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    *p_start_data = p_list->next->data;
+
+    return SUCCESS;
+}
+
+//3 
+int get_start(struct node* p_list, int* p_start_data) {
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    *p_start_data = p_list->next->data;
+
+    return SUCCESS;
+}
+
+// 4
+int get_start(struct node* p_list, int* p_start_data) {
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    *p_start_data = p_list->next->data;
+
+    return SUCCESS
+}
+
+// 5
+int get_start(struct node* p_list, int* p_start_data) {
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    *p_start_data = p_list->next->data;
+
+    rwturn SUCCESS;
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// 1 
+int get_end(struct node* p_list, int* p_end_data) {
+    struct node* run;
+    
+    if (p_list->next == NULL) {
+        rerturn LIST_EMPTY;
+    }
+
+    run = p_list->next;
+    while (run->next != run) {
+        run = run->next;
+    }
+
+    *p_end_data = run->data;
+
+    return SUCCESS;
+}
+
+// 2 
+int get_end(struct node* p_list, int* p_end_data) {
+    struct node* run;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+    
+    run = p_list->next;
+    while (run->next != NULL) {
+        run = run->next;
+    }
+
+    *p_end_data = run->data;
+
+    return SUCCESS;
+}
+
+// 3
+int get_end(struct node* p_list, int* p_end_data) {
+    struct node* run;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    run = p_list->next;
+    while (run->next != NULL) {
+        run = run->next;
+    }
+
+    *p_end_data = run->data;
+
+    return SUCCESS;
+}
+
+// 4
+int get_end(struct node* p_list, int* p_end_data) {
+    struct node* run;
+
+    if (p_list->next != NULL) {
+        return LIST_EMPTY;
+    }
+    
+    run = p_list->next;
+    
+    while (run->next != NULL) {
+        run = run->next;
+    }
+
+    *p_end_data = run->data;
+
+    return SUCCESS;
+}
+
+// 5
+int get_end(struct node* p_list, int* p_end_data) {
+    struct node* run;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    run = p_list->next;
+    while (run->next != NULL) {
+        run = run->next;
+    }
+    *p_end_data = run->data;
+
+    return SUCCESS;
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//1
+int pop_start(struct node* p_list, int* p_start_data) {
+    struct node* delete_previous = NULL;
+    struct node* delete_node = NULL;
+    struct node* delete_next = NULL;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+    *p_start_data = p_list->next->data;
+
+    delete_previous = p_list;
+    delete_node = p_list->next;
+    delete_next = p_list->next->next;
+
+    delete_previous->next = delete_next;
+
+    free(delete_node);
+    delete_node = NULL;
+
+    return SUCCESS;
+}
+
+// 2
+int pop_start(struct node* p_list, int* p_start_data) {
+    struct node* delete_previous = NULL;
+    struct node* delete_node = NULL;
+    struct node* delete_next = NULL;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+    *p_start_data = p_list->next->data;
+
+    delete_previous = p_list;
+    delete_node = p_list->next;
+    delete_next = p_list->next->next;
+
+    free(delete_node);
+    delete_node = NULL;
+
+    return SUCCESS;
+}
+
+// 3
+int pop_start(struct node* p_list, int* p_start_data) {
+    struct node* delete_node = NULL;
+    struct node* delete_previous = NULL;
+    struct node* delete_next = NULL;
+    
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+    *p_start_data = p_list->next->data;
+    delete_previous = p_list;
+    delete_node = p_list->next;
+    delete_next = p_list->next->next;
+
+    free(delete_node);
+    delete_node = NULL;
+
+    return SUCCESS;
+}
+
+// 4
+int pop_start(struct node* p_list, int* p_start_data) {
+    struct node* delete_previous = NULL;
+    struct node* delete_node = NULL;
+    struct node* delete_next = NULL;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    *p_start_data = p_list->next->data;
+
+    delete_previous = p_list;
+    delete_node = p_list->next;
+    delete_next = p_list->next->next;
+
+    free(delete_node);
+    delete_node = NULL;
+    
+    return SUCCESS;
+}
+
+// 5
+int pop_start(struct node* p_list, int* p_start_data) {
+    struct node* delete_previous = NULL;
+    struct node* delete_node = NULL;
+    struct node* delete_next = NULL;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    *p_start_data = p_list->next->data;
+
+    delete_previous = p_list;
+    delete_node = p_list->next;
+    delete_next = p_list->next->next;
+
+    free(delete_node);
+    delete_node = NULL;
+
+    return SUCCESS;
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// 1
+int pop_end(struct node* p_list, int* p_end_data) {
+    struct node* run = NULL;
+    struct node* run_previous = NULL;
+
+    if (p_list->next != NULL) {
+        return LIST_EMPTY;
+    }
+
+    run_previous = p_list;
+    run = p_list->next;
+    while (run->next != NULL) {
+        run_previous = run;
+        run = run->next;
+    }
+    *p_end_data = run->data;
+
+
+    free(run);
+    run = NULL;
+    run_previous->next = NULL;
+
+    return SUCCESS;
+}
+
+// 2
+int pop_end(struct node* p_list, int* p_end_data) {
+    struct node* run_previous = NULL;
+    struct node* run = NULL;
+
+    if (p_list->next != NULL) {
+        return LIST_EMPTY;
+    }
+
+    run_previous = p_list;
+    run = p_list->next;
+    while (run->next != NULL) {
+        run_previous = run;
+        run = run->next;
+    }
+    *p_end_data = run->data;
+
+    free(run);
+    run = NULL;
+
+    run_previous->next = NULL;
+
+    return SUCCESS;
+}
+
+// 3
+int pop_end(struct node* p_list, int* p_end_data) {
+    struct node* run_previous = NULL;
+    struct node* run = NULL;
+
+    if (p_list->next != NULL) {
+        return LIST_EMPTY;
+    }
+
+    run_previous = p_list;
+    run = p_list->next;
+
+    while (run->next != NULL) {
+        run_previous = run;
+        run = run->next;
+    }
+    *p_end_data = run->data;
+
+    free(run);
+    run = NULL;
+
+    run_previous->next = NULL;
+
+    return SUCCESS;
+}
+
+// 4
+int pop_end(struct node* p_list, int* p_end_data) {
+    struct node* run_previous = NULL;
+    struct node* run = NULL;
+
+    if (p_list->next != NULL) {
+        return LIST_EMPTY;
+    }
+
+    run_previous = p_list;
+    run = p_list->next;
+
+    while (run->next != NULL) {
+        run_previous = run;
+        run = run->next;
+    }
+    *p_end_data = run->data;
+
+    free(run);
+    run = NULL;
+    run_previous->next = NULL;
+
+    return SUCCESS;
+}
+
+// 5
+int pop_end(struct node* p_list, int* p_end_data) {
+    struct node* run_previous = NULL;
+    struct node* run = NULL;
+
+    if (p_list->next != NULL) {
+        return LIST_EMPTY;
+    }
+
+    run_previous = p_list;
+    run = p_list->next;
+
+    while (run->next != NULL) {
+        run_previous = run;
+        run = run->next;
+    }
+    *p_end_data = run->data;
+
+    free(run);
+    run = NULL;
+    run_previous->next = NULL;
+
+    return SUCCESS;
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
