@@ -471,7 +471,6 @@ int insert_end(struct node* p_list, int new_data){
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
 // 1
 int insert_after(struct node* p_list, int existing_data, int new_data){
     struct node* existing_node = NULL;
@@ -493,6 +492,7 @@ int insert_after(struct node* p_list, int existing_data, int new_data){
     }
 
     // Step 2: Allocate and initialize new_node
+    existing_node = run;
     new_node = (struct node*)malloc(sizeof(struct node));
     if(new_node == NULL){
         puts("out of memory\n");
@@ -529,6 +529,7 @@ int insert_after(struct node* p_list, int existing_data, int new_data){
     }
 
     // Step 2: Allocate and initialize the new_node
+    existing_node = run;
     new_node =(struct node*)malloc(sizeof(struct node));
     if(new_node == NULL){
         puts("out of memory\n");
@@ -562,7 +563,80 @@ int insert_after(struct node* p_list, int existing_data, int new_data){
         return LIST_DATA_NOT_FOUND;
     }
 
+    // Step 2: Allocate and initialize the existing 
+    existing_node = run;
+    new_node = (struct node*)malloc(sizeof(struct node));
+    if(new_node == NULL){
+        puts("out of memory\n");
+        exit(EXIT_FAILURE);
+    }
+    new_node->data = existing_data;
+
+    // Step 3: Insert the new node at its appropriate position
+    new_node->next = existing_node->next;
+    existing_node->next = new_node;
+
+    return SUCCESS;
+}
+
+// 4 
+int insert_after(struct node* p_list, int existing_data, int new_data){
+    struct node* existing_node = NULL;
+    struct node* new_node = NULL;
+    struct node* run = NULL;
+
+    // Step 1: Search forthe appearance of the existing node
+    p_list->next = run;
+    while(run != run){
+        if(run->data == existing_data){
+            break;
+        }
+        run = run->next;
+    }
+
+    // If existing data not found return with error such as 
+    if(run->next == NULL){
+        return LIST_DATA_NOT_FOUND;
+    }
+
     // Step 2: Allocate and initialize the new_node
+    existing_node = run;
+    new_node = (struct node*)malloc(sizeof(struct node));
+    if(new_node == NULL){
+        puts("out of memory\n");
+        exit(EXIT_FAILURE);
+    }
+
+    new_node->data = new_data;
+
+    // Step 3: Insert the new node at its apprpriatr position
+    new_node->next = existing_node->next;
+    existing_node->next = new_node;
+
+    return SUCCESS;
+}
+
+// 5 
+int insert_after(struct node* p_list, int existing_data, int new_data){
+    struct node* existing_node = NULL;
+    struct node* new_node = NULL;
+    struct node* run = NULL;
+
+    // Step 1: Search for the appearance of the existing_node
+    run = p_list->next;
+    while(run != NULL){
+        if(run->data == existing_data){
+            break;
+        }
+        run = run->next;
+    }
+    // If existing data not found return with the error as such
+    if(run->next == NULL){
+        return LIST_DATA_NOT_FOUND;
+    }
+
+    // Step 2: Allocate and initialixze the new node
+    existing_node = run;
     new_node = (struct node*)malloc(sizeof(struct node));
     if(new_node == NULL){
         puts("out of memory\n");
@@ -570,8 +644,197 @@ int insert_after(struct node* p_list, int existing_data, int new_data){
     }
     new_node->data = new_data;
 
-
-    // Step 3: Insert the new_node at its apprpriate position
+    // Step 3: Insert te new data at its appropriate position
     new_node->next = existing_node->next;
     existing_node->next = new_node;
+
+    return SUCCESS;
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// 1
+int insert_before(struct node* p_list, int existing_data, int new_data){
+    struct node* run = NULL;
+    struct node* run_previous = NULL;
+    struct node* new_node = NULL;
+
+    // Step 1: Serach for the apperance of existing_data maintaining the back pointer
+    run_previous = p_list;
+    run = p_list->next;
+
+    while(run != NULL){
+        if(run->data == existing_data){
+            break;
+        }
+        run_previous = run;
+        run = run->next;
+    }
+    // If existing node is not found then return the list with error as such
+    if(run == NULL){
+        return LIST_DATA_NOT_FOUND;
+    }
+
+    // Step 2: Allocate and initialize the new node
+    new_node = (struct node*)malloc(sizeof(struct node));
+    if(new_node == NULL){
+        puts("out of memory\n");
+        exit(EXIT_FAILURE);
+    }
+
+    new_node->data = new_data;
+
+    // Step 3: Insert the new node at the approriate poisiton
+    new_node->next = run;
+    run_previous->next = new_node;
+
+    return SUCCESS;
+}
+
+// 2 
+int insert_before(struct node* p_list, int existing_data, int new_data){
+    struct node* run = NULL;
+    struct node* run_previous = NULL;
+    struct node* new_node = NULL;
+
+    // Step 1: Search for the appearance of existing_data maintaining the back pointer
+    run_previous = p_list;
+    run = p_list->next;
+
+    while(run != NULL){
+
+        if(existing_data == run->data){
+            break;
+        }
+
+        run_previous = run;
+        run = run->next;
+    }
+
+    // If existing data not found, return error such as
+    if(run == NULL){
+        return LIST_DATA_NOT_FOUND;
+    }
+
+    // Step 2: Allocate and initialize the new_node
+    new_node = (struct node*)malloc(sizeof(struct node));
+    if(new_node == NULL){
+        put("out of memory\n");
+        exit(EXIT_FAILURE);
+    }
+    new_node->data = new_data;
+
+    // Insert the new node at existing position
+    new_node->next = run;
+    run_previous->next = new_node;
+
+    return SUCCESS;
+}
+
+// 3
+int insert_before(struct node* p_list, int existing_data, int new_data){
+    struct node* previous_run = NULL;
+    struct node* run = NULL;
+    struct node* new_node = NULL;
+
+    // Step 1: each for the apperance of the existing data in the list
+    previous_run = p_list;
+    run = p_list->next;
+    while(run != NULL){
+
+        if(existing_data == run->data){
+            break;
+        }
+
+        previous_run = run;
+        run = run->next;
+    }
+
+    // if existing data is not found 
+    if(run == NULL){
+        return LIST_DATA_NOT_FOUND;
+    }
+
+    // Step 2: Allocate and initialize the existing data
+    new_node = (struct node*)malloc(sizeof(struct node));
+    if(new_node == NULL){
+        puts("out of memory\n");
+        exit(EXIT_FAILURE);
+    }
+    new_node->data = new_data;
+
+    // Step 3: Insert the new node at its appropriate position
+    new_node->next = run;
+    previous_run->next = new_node;
+
+    return SUCCESS;
+}
+
+// 4
+int insert_before(struct node* p_list, int existing_data, int new_data){
+    struct node* run_previous = NULL;
+    struct node* run = NULL;
+    struct node* new_node = NULL;
+
+    // Step 1: Search for the appearance of the existing  data inthe list
+    run_previous = p_list;
+    run = p_list->next;
+    while(run != NULL){
+        if(run->data = existing_data){
+            break;
+        }
+        run_previous = run;
+        run = run->next;
+    }
+    if(run == NULL){
+        return LIST_DATA_NOT_FOUND;
+    }
+
+    // Step 2: Alocate and initialize the new_node
+    new_node = (struct node*)malloc(sizeof(int));
+    if(new_node == NULL){
+        puts("out of memory\n");
+        exit(EXIT_FAILURE);
+    }
+    new_node->data = new_data;
+
+    // Step 3: Insert the new_node in appropriate position in the list
+    new_node->next = run;
+    run_previous->next = new_node;
+
+    return SUCCESS;
+}
+
+// 5
+int insert_before(struct node* p_list, int existing_data, int new_data){
+    struct node* run_previuos = NULL;
+    struct node* run =  NULL;
+    struct node* new_node = NULL;
+
+    // Step 1: Search for the appearance of the existing node
+    run_previuos = p_list;
+    run = p_list->next;
+    while(run != NULL){
+        if(run->data == existing_data){
+            break;
+        }
+        run_previuos = run;
+        run = run->next;
+    }
+    if(run == NULL){
+        return LIST_DATA_NOT_FOUND;
+    }
+
+    // Step 2: allocate and initialize the new node
+    new_node = (struct node*)malloc(sizeof(struct node));
+    if(new_node == NULL){
+        puts("out of memory\n");
+        exit(EXIT_FAILURE);
+    }
+    new_node->data = new_data;
+
+    // Step 3: Insert the new node at its appropriate position the list
+    new_node->next = run;
+    run_previuos->next = new_node;
+
+    return SUCCESS;
 }
