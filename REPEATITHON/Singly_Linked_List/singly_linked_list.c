@@ -1228,4 +1228,264 @@ int pop_end(struct node* p_list, int* p_end_data) {
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+// 1
+int remove_start(struct node* p_list) {
+    struct node* node_previous = NULL;
+    struct node* node_delete = NULL;
+    struct node* node_next = NULL;
 
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    node_previous = p_list;
+    node_delete = p_list->next;
+    node_next = p_list->next->next;
+
+    node_previous->next = node_next;
+
+    free(node_delete);
+    node_delete = NULL;
+
+    return SUCCESS;
+}
+
+// 2
+int remove_start(struct node* p_list) {
+    struct node* node_previous = NULL;
+    struct node* node_delete = NULL;
+    struct node* node_next = NULL;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    node_previous = p_list;
+    node_delete = p_list->next;
+    node_next = p_list->next->next;
+
+    node_previous->next = node_next;
+
+    free(node_delete);
+    node_delete = NULL;
+
+    return SUCCESS;
+}
+
+// 3
+int remove_start(struct node* p_list) {
+    struct node* node_previous = NULL;
+    struct node* node_delete = NULL;
+    struct node* node_next = NULL;
+
+    if(p_list->next == NULL){
+        return LIST_EMPTY;
+    }
+
+    node_previous = p_list;
+    node_delete = p_list->next;
+    node_next = p_list->next->next;
+
+    node_previous->next = node_next;
+
+    free(node_delete);
+    node_delete = NULL;
+
+    return SUCCESS;
+}
+
+// 4
+int remove_start(struct node* p_list) {
+    struct node* node_previous = NULL;
+    struct node* node_delete = NULL;
+    struct node* node_next = NULL;
+    
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    node_previous = p_list;
+    node_delete = p_list->next;
+    node_next = p_list->next->next;
+
+    free(node_delete);
+    node_delete = NUL;
+
+    return SUCCESS;
+}
+
+// 5
+int remove_start(struct node* p_list) {
+    struct node* node_previous = NULL;
+    struct node* node_delete = NULL;
+    struct node* node_next = NULL;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    node_previous = p_list;
+    node_delete = p_list->next;
+    node_next = p_list->next->next;
+
+    free(node_delete);
+    node_delete = NULL;
+
+    return SUCCESS;
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// 1
+int remove_end(struct node* p_list) {
+    struct node* run;
+    struct node* run_previous;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    run_previous = p_list;
+    run = p_list->next;
+
+    while (run->next != NULL) {
+        run_previous = run;
+        run = run->next;
+    }
+
+    free(run);
+    run = NULL;
+
+    run_previous->next = NULL;
+
+    return SUCCESS;
+}
+
+// 2
+int remove_end(struct node* p_list) {
+    struct node* run_previous = NULL;
+    struct node* run = NULL;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    run_previous = p_list;
+    run = p_list->next;
+
+    while (run->next != NULL) {
+        run_previous = run;
+        run = run->next;
+    }
+
+    free(run);
+    run = NULL;
+    run_previous->next = NULL;
+
+    return SUCCESS;
+}
+
+// 3
+int remove_end(struct node* p_list) {
+    struct node* run_previous = NULL;
+    struct node* run = NULL;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    run_previous = p_list;
+    run = p_list->next;
+
+    while (run->next != NULL) {
+        run_previous = run;
+        run = run->next;
+    }
+
+    free(run);
+    run = NULL;
+    run_previous->next = NULL;
+
+    return SUCCESS;
+}
+
+// 4
+int remove_end(struct node* p_list) {
+    struct node* run_previous = NULL;
+    struct node* run = NULL;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    run_previous = p_list;
+    run = p_list->next;
+
+    while (run->next != NULL) {
+        run_previous = run;
+        run = run->next;
+    }
+
+    free(run);
+    run = NULL;
+    run_previous->next = NULL;
+
+    return SUCCESS;
+}
+
+// 5
+int remove_end(struct node* p_list) {
+    struct node* run_previous = NULL;
+    struct node* run = NULL;
+
+    if (p_list->next == NULL) {
+        return LIST_EMPTY;
+    }
+
+    run_previous = p_list;
+    run = p_list->next;
+
+    while (run->next != NULL) {
+        run_previous = run;
+        run = run->next;
+    }
+    free(run);
+    run = NULL;
+    run_previous->next = NULL;
+
+    return SUCCESS;
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// 1
+int remove_data(struct node* p_list, int r_data) {
+    struct node* run_previous = NULL;
+    struct node* run = NULL;
+
+    run_previous = p_list;
+    run = p_list->next;
+
+    while (run != NULL) {
+        if (run->data == r_data) {
+            break;
+        }
+        run_previous = run;
+        run = run->next;
+    }
+
+    if (run == NULL) {
+        return LIST_DATA_NOT_FOUND;
+    }
+
+    run_previous->next = run->next;
+    free(run);
+    run = NULL;
+
+    return SUCCESS;
+}
+
+// 2
+int remove_data(struct node* p_list, int r_data) {
+
+}
