@@ -1487,5 +1487,58 @@ int remove_data(struct node* p_list, int r_data) {
 
 // 2
 int remove_data(struct node* p_list, int r_data) {
+    struct node* run_previous = NULL;
+    struct node* run = NULL;
 
+    run_previous = p_list;
+    run = p_list->next;
+
+    while (run != NULL) {
+        if (run->data == r_data) {
+            break;
+        }
+        run_previous = run;
+        run = run->next;
+    }
+
+    if (run == NULL) {
+        return LIST_DATA_NOT_FOUND;
+    }
+
+    run_previous->next = run->next;
+
+    free(run);
+    run = NULL;
+
+    return SUCCESS;
 }
+
+// 3
+int remove_data(struct node* p_list, int r_data) {
+    struct node* run_previous = NULL;
+    struct node* run = NULL;
+
+    run_previous = p_list;
+    run = p_list->next;
+
+    while (run != = NULL) {
+        if (run->data == r_data) {
+            break;
+        }
+        run_previous = run;
+        run = run->next;
+    }
+
+    if (run == NULL) {
+        return LIST_DATA_NOT_FOUND;
+    }
+
+    run_previous->next = run->next;
+
+    free(run);
+    run = NULL;
+
+    return SUCCESS;
+}
+
+// 4
